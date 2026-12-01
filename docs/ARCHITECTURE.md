@@ -50,7 +50,7 @@ data/skills/python.js      Python lessons (TRACK)
 data/skills/py-data.js     CSV files for the Python lessons (FILES, FILE_INFO), exported from the SQL practice database
 js/ui/python.js            PyRunner: Pyodide 0.27.7 (numpy, pandas) in a Web Worker, run() and check()
 js/cases/engine.js         generic case workspace
-js/cases/registry.js       list of cases (+ "coming soon" lines)
+js/cases/registry.js       list of cases and difficulty levels
 js/cases/defs/*.js         one file per case
 js/cases/benches/*.js      interactive calculators used by cases
 data/glossary-insurance.js insurance terms   { term: definition }
@@ -135,7 +135,7 @@ Test generator templates without a browser: `/System/Library/Frameworks/JavaScri
 ## Adding a case
 Create `js/cases/defs/<id>.js` exporting `{ id, title, sub, line, level ('beginner' | 'intermediate' | 'advanced'), levelLabel, exams (e.g. ['Exam P', 'CAS Exam 5']: what the case builds on), minutes, icon, audience, tagline, concepts, exam, inspiration, source, brief(), briefStats?(), primers, exhibits(st), tasks, stages, hints, pickShow, pickHint, model(), debrief(st), modelSummary, judgeBank, context(st), csv?() }` and add it to `js/cases/registry.js`. Optional `workbook: { inputs, formats, cols, checks, links }` turns `csv()` into the in-app case workbook (see below). Task types: `num` (answer, tol or rtol, explain), `multi` (fields, answer(i), tol), `mcq` (options, correct, explain), `bench` (bench name, check(st)), `pick` (the final locked answer). Benches go in `js/cases/benches/` and are registered in `benches/index.js`. Bench names are global, so prefix them by case (`lt*` life, `hl*` health, `pn*` pension). A bench placed outside a task (e.g. in a debrief, wrapped in `data-bench="name"` with a `data-bench-out`) also refreshes live.
 
-Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mortality-table`, `walking-away` (lapse study); health `trend-watch`, `still-coming-in` (IBNR); retirement `promises-to-keep`. Bench prefixes also include `lp*` (lapse) and `ib*` (IBNR). Remaining "coming soon": Hurricane Season and Messy Claims (P&C).
+Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mortality-table`, `walking-away` (lapse study); health `trend-watch`, `still-coming-in` (IBNR); retirement `promises-to-keep`. Bench prefixes also include `lp*` (lapse) and `ib*` (IBNR).
 
 ## Spreadsheets (in-app workbook)
 `js/ui/formula.js` is a dependency-free formula engine: A1 and `$A$1` references, ranges, `+ - * / ^ & %`, comparisons, and these functions: SUM, AVERAGE, MIN, MAX, COUNT(A/BLANK/IF/IFS), SUMIF(S), AVERAGEIF(S), SUMPRODUCT, PRODUCT, ROUND(UP/DOWN), INT, MOD, ABS, SQRT, EXP, LN, LOG, POWER, FACT, COMBIN, STDEV, VAR, MEDIAN, IF, IFS, IFERROR, IFNA, AND, OR, NOT, IS*, text functions, VLOOKUP, HLOOKUP, XLOOKUP, INDEX, MATCH, LOGEST, PMT, PV, FV, NPER, NPV, IRR, RATE. Errors follow Excel (`#DIV/0!`, `#VALUE!`, `#REF!`, `#NAME?`, `#N/A`, `#NUM!`), plus `#CIRC!` for circular references.

@@ -13,9 +13,3 @@ export const byId = id => CASES.find(c => c.id === id);
 
 /** Difficulty levels. Which exams a case draws on is a separate field on each case: `exams`. */
 export const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-
-/** Planned cases, shown as "coming soon" so the library's shape is visible. */
-export const COMING_SOON = [
-  { line: 'pc', title: 'Hurricane Season', sub: 'Catastrophe risk and reinsurance', icon: 'shield', concepts: ['EP curves', 'Reinsurance layers', 'Parametric triggers'] },
-  { line: 'pc', title: 'Messy Claims', sub: 'Pricing a multi-line commercial package', icon: 'table', concepts: ['Data cleaning', 'Severity fitting', 'Simulation'] },
-];
