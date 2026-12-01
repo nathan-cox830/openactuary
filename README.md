@@ -10,10 +10,12 @@ Free actuarial exam prep and interactive insurance case studies. **Free forever,
   - *The Stale Triangle* (advanced): workers comp reserving on real Schedule P data
   - *Should We File?* (advanced): personal auto rate indication on real Schedule P data
   - *The Mortality Table* (life): price a 20-year term policy from a life table, with a block-of-business simulation
+  - *Walking Away* (life): a lapse experience study, credibility, shock lapse and what lapses do to profit
   - *Trend Watch* (health): renew a group medical plan with trend, large-claim pooling, credibility and the ACA MLR floor
+  - *Still Coming In* (health): set month-end IBNR with completion factors, the PMPM method and a margin
   - *Promises to Keep* (retirement): value a city pension plan, amortize the shortfall and simulate 20 years of funding
-- **Skills:** hands-on Excel tutorials in a built-in spreadsheet and SQL tutorials on a practice insurance database (real SQLite in the browser), checked automatically.
-- **Careers:** curated job searches, the path from first exam to credential, and a timed mock interview coach.
+- **Skills:** hands-on Excel tutorials in a built-in spreadsheet, SQL tutorials on a practice insurance database (real SQLite in the browser) and Python/pandas tutorials (real Python in the browser), all checked automatically.
+- **Careers:** current actuarial openings refreshed daily from public job boards, plus curated job searches, the path from first exam to credential, and a timed mock interview coach.
 - **My progress:** a dashboard of everything saved in the browser, with export and import.
 
 ## Run it locally

@@ -32,7 +32,7 @@ def __oa_eq(a, b):
         if isinstance(b, pd.DataFrame):
             if not isinstance(a, pd.DataFrame): return False, 'should be a pandas DataFrame, but it is a %s' % type(a).__name__
             if a.shape != b.shape: return False, 'has shape %s; the task expects %s rows x %s columns' % (a.shape, b.shape[0], b.shape[1])
-            pd.testing.assert_frame_equal(a, b, check_dtype=False, check_exact=False, rtol=1e-6, check_like=True)
+            pd.testing.assert_frame_equal(a, b, check_dtype=False, check_exact=False, rtol=1e-6, check_like=True, check_names=False)  # axis labels' names don't matter
             return True, ''
         if isinstance(b, pd.Series):
             if not isinstance(a, pd.Series): return False, 'should be a pandas Series, but it is a %s' % type(a).__name__

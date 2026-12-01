@@ -3,7 +3,7 @@
 // assumption, select-and-ultimate lapse vectors, the shock lapse when the level period ends and premiums jump
 // to annual renewable term (ART), anti-selective lapsation, and a profit test of the 20-year term product.
 // Reuses the mortality table, policy, expenses and premium from ./life.js (which is not changed).
-import { mulberry } from '../../util.js';
+import { mulberry, num } from '../../util.js';
 import { QX, POLICY, EXP, MODEL_G } from './life.js';
 
 export { QX, POLICY, EXP };
@@ -165,4 +165,22 @@ export function simulateStudy({ reps = 600, seed = 2031, p = EM_ULT.rate } = {})
     out.push({ L, raw: L / n, cred: credRate(L, X, CUR.ult) });
   }
   return out;
+}
+
+/* ---------------- bench state helpers (shared by the benches and the case definition) ---------------- */
+export const SKEYS = ['lpS1', 'lpS2', 'lpS3', 'lpS4', 'lpS5'];
+/** The learner's proposed select rates (decimals) and ultimate, or null where a box is empty or invalid. */
+export function studyInputs(st) {
+  const f = k => { const x = num(st[k]); return isFinite(x) && x >= 0 && x < 100 ? x / 100 : null; };
+  return { sel: SKEYS.map(f), ult: f('lpU') };
+}
+/** Credibility-weighted targets (decimals) the select-and-ultimate task checks against. */
+export const STUDY_TARGET = { sel: SEL.map(c => c.cred), ult: ULT.cred };
+
+/** Defaults for the profit bench: the current pricing basis. */
+export const PDEF = { lpBasis: 'cur', lpUlt: 5, lpShock: 30, lpMp: 100 };
+export const pval = (st, k) => { if (k === 'lpBasis') return st.lpBasis === 'study' ? 'study' : 'cur'; const x = num(st[k]); return isFinite(x) ? x : PDEF[k]; };
+/** Basis described by the profit bench's controls. */
+export function benchBasis(st) {
+  return { sel: pval(st, 'lpBasis') === 'study' ? MODEL_SEL : CUR.sel, ult: pval(st, 'lpUlt') / 100, shock: pval(st, 'lpShock') / 100, mp: pval(st, 'lpMp') / 100 };
 }

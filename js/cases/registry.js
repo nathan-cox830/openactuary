@@ -5,8 +5,10 @@ import shouldWeFile from './defs/should-we-file.js';
 import mortalityTable from './defs/mortality-table.js';
 import promisesToKeep from './defs/promises-to-keep.js';
 import trendWatch from './defs/trend-watch.js';
+import walkingAway from './defs/walking-away.js';
+import stillComingIn from './defs/still-coming-in.js';
 
-export const CASES = [riskyDriver, staleTriangle, shouldWeFile, mortalityTable, trendWatch, promisesToKeep];
+export const CASES = [riskyDriver, staleTriangle, shouldWeFile, mortalityTable, walkingAway, trendWatch, stillComingIn, promisesToKeep];
 export const byId = id => CASES.find(c => c.id === id);
 
 /** Difficulty levels. Which exams a case draws on is a separate field on each case: `exams`. */

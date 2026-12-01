@@ -1,16 +1,7 @@
 // Benches for Walking Away (lapse assumptions for a 20-year term block, life).
 import { esc, fmt, pct, spct, num, money } from '../../util.js';
 import { lineChart, barChart } from '../../ui/charts.js';
-import { STUDY, CUR, SELECT, SEL, ULT, MODEL_SEL, POST, PREMIUM, BASES, curRate, project, premiumFor, persisterMult } from '../lib/lapse.js';
-
-const SKEYS = ['lpS1', 'lpS2', 'lpS3', 'lpS4', 'lpS5'];
-/** The learner's proposed select rates (decimals) and ultimate, or null where a box is empty or invalid. */
-export function studyInputs(st) {
-  const f = k => { const x = num(st[k]); return isFinite(x) && x >= 0 && x < 100 ? x / 100 : null; };
-  return { sel: SKEYS.map(f), ult: f('lpU') };
-}
-/** Credibility-weighted targets (decimals) the select-and-ultimate task checks against. */
-export const STUDY_TARGET = { sel: SEL.map(c => c.cred), ult: ULT.cred };
+import { STUDY, CUR, SELECT, MODEL_SEL, POST, PREMIUM, BASES, SKEYS, curRate, project, premiumFor, persisterMult, studyInputs, pval, benchBasis } from '../lib/lapse.js';
 
 /** Select-and-ultimate builder: the learner types rates for policy years 1–5 and an ultimate rate. */
 export const lpStudy = {
@@ -50,14 +41,6 @@ export const lpStudy = {
     return false;
   },
 };
-
-/** Defaults for the profit bench: the current pricing basis. */
-export const PDEF = { lpBasis: 'cur', lpUlt: 5, lpShock: 30, lpMp: 100 };
-const pval = (st, k) => { if (k === 'lpBasis') return st.lpBasis === 'study' ? 'study' : 'cur'; const x = num(st[k]); return isFinite(x) ? x : PDEF[k]; };
-/** Basis described by the profit bench's controls. */
-export function benchBasis(st) {
-  return { sel: pval(st, 'lpBasis') === 'study' ? MODEL_SEL : CUR.sel, ult: pval(st, 'lpUlt') / 100, shock: pval(st, 'lpShock') / 100, mp: pval(st, 'lpMp') / 100 };
-}
 
 /** Profit bench: lapse basis → PV profit of the 20-year term (plus the 5 ART years) at today's premium. */
 export const lpProfit = {

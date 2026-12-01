@@ -18,7 +18,7 @@ export const ibFactors = {
     FAC.forEach((r, i) => {
       if (r.every(v => v == null)) return;
       const out = i === OUTLIER;
-      h += `<tr${out ? ' class="flag"' : ''}><td>${MONTHS[i]}${out ? ' <span class="pill bad">pended</span>' : ''}</td>${r.map(v => v == null ? '<td class="na">·</td>' : `<td class="num">${v.toFixed(4)}</td>`).join('')}</tr>`;
+      h += `<tr><td>${MONTHS[i]}${out ? ' <span class="pill bad">pended</span>' : ''}</td>${r.map(v => v == null ? '<td class="na">·</td>' : `<td class="num">${v.toFixed(4)}</td>`).join('')}</tr>`;
     });
     const row = (l, a) => `<tr class="avg"><td>${l}</td>${a.map(v => `<td class="num">${v.toFixed(4)}</td>`).join('')}</tr>`;
     h += row('Average, all months', AVG_ALL) + row('Average, latest 6', AVG_6) + row('Latest 6, excl. Apr 2026', AVG_6X);

@@ -7,7 +7,7 @@ Run locally: `python3 -m http.server 8000` in the project folder, then open http
 Live: https://nathan-cox830.github.io/openactuary/ (GitHub Pages, `main` branch, root folder). Publish by committing and pushing to `main`. The site is served under `/openactuary/`, so always use relative paths (never a leading `/`).
 
 ## Hard rules
-- **Free forever:** never add a server (a scheduled GitHub Action that writes a static file, like the jobs feed, is fine), paid API, API key, account system, analytics or tracking. Only external requests allowed: Google Fonts, KaTeX from cdnjs, and sql.js 1.12.0 from cdnjs (loaded only on SQL lesson pages).
+- **Free forever:** never add a server (a scheduled GitHub Action that writes a static file, like the jobs feed, is fine), paid API, API key, account system, analytics or tracking. Only external requests allowed: Google Fonts, KaTeX from cdnjs, sql.js 1.12.0 from cdnjs (SQL lesson pages only) and Pyodide 0.27.7 from jsDelivr (Python lesson pages only).
 - **No external JS libraries** beyond KaTeX and sql.js. Charts are hand-written SVG (`js/ui/charts.js`).
 - **Original content only.** Practice questions are written for this site and must not be copied from SOA/CAS materials or textbooks.
 - Every math answer must be checked: if a question has a numeric answer, compute it in code or verify it by hand.
@@ -46,6 +46,9 @@ data/skills/tracks.js      Skills tracks registry: TRACKS, loadTrack, loadAllTra
 data/skills/excel.js       Excel lessons (TRACK)
 data/skills/sql.js         SQL lessons (TRACK)
 data/skills/sql-db.js      practice database: TABLES (schema panel), SCHEMA_SQL, SEED_SQL
+data/skills/python.js      Python lessons (TRACK)
+data/skills/py-data.js     CSV files for the Python lessons (FILES, FILE_INFO), exported from the SQL practice database
+js/ui/python.js            PyRunner: Pyodide 0.27.7 (numpy, pandas) in a Web Worker, run() and check()
 js/cases/engine.js         generic case workspace
 js/cases/registry.js       list of cases (+ "coming soon" lines)
 js/cases/defs/*.js         one file per case
@@ -132,7 +135,7 @@ Test generator templates without a browser: `/System/Library/Frameworks/JavaScri
 ## Adding a case
 Create `js/cases/defs/<id>.js` exporting `{ id, title, sub, line, level ('beginner' | 'intermediate' | 'advanced'), levelLabel, exams (e.g. ['Exam P', 'CAS Exam 5']: what the case builds on), minutes, icon, audience, tagline, concepts, exam, inspiration, source, brief(), briefStats?(), primers, exhibits(st), tasks, stages, hints, pickShow, pickHint, model(), debrief(st), modelSummary, judgeBank, context(st), csv?() }` and add it to `js/cases/registry.js`. Optional `workbook: { inputs, formats, cols, checks, links }` turns `csv()` into the in-app case workbook (see below). Task types: `num` (answer, tol or rtol, explain), `multi` (fields, answer(i), tol), `mcq` (options, correct, explain), `bench` (bench name, check(st)), `pick` (the final locked answer). Benches go in `js/cases/benches/` and are registered in `benches/index.js`. Bench names are global, so prefix them by case (`lt*` life, `hl*` health, `pn*` pension). A bench placed outside a task (e.g. in a debrief, wrapped in `data-bench="name"` with a `data-bench-out`) also refreshes live.
 
-Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mortality-table`; health `trend-watch`; retirement `promises-to-keep`. Remaining "coming soon": Hurricane Season and Messy Claims (P&C).
+Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mortality-table`, `walking-away` (lapse study); health `trend-watch`, `still-coming-in` (IBNR); retirement `promises-to-keep`. Bench prefixes also include `lp*` (lapse) and `ib*` (IBNR). Remaining "coming soon": Hurricane Season and Messy Claims (P&C).
 
 ## Spreadsheets (in-app workbook)
 `js/ui/formula.js` is a dependency-free formula engine: A1 and `$A$1` references, ranges, `+ - * / ^ & %`, comparisons, and these functions: SUM, AVERAGE, MIN, MAX, COUNT(A/BLANK/IF/IFS), SUMIF(S), AVERAGEIF(S), SUMPRODUCT, PRODUCT, ROUND(UP/DOWN), INT, MOD, ABS, SQRT, EXP, LN, LOG, POWER, FACT, COMBIN, STDEV, VAR, MEDIAN, IF, IFS, IFERROR, IFNA, AND, OR, NOT, IS*, text functions, VLOOKUP, HLOOKUP, XLOOKUP, INDEX, MATCH, LOGEST, PMT, PV, FV, NPER, NPV, IRR, RATE. Errors follow Excel (`#DIV/0!`, `#VALUE!`, `#REF!`, `#NAME?`, `#N/A`, `#NUM!`), plus `#CIRC!` for circular references.
@@ -145,3 +148,5 @@ Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mor
 **Excel steps** (`data/skills/excel.js`): `{ id, title, body, sheet: { rows, cols, formats, inputs }, solution, check, require?, hints, takeaway }`. `solution` maps a cell or a range to a value/formula; a range key means the formula is written for its first cell and filled across the range (relative references shift). The checker builds a reference workbook from `rows` + `solution` and compares every cell in `check`, so expected values are never typed by hand. `require` rules (`{ range, formula | fn | pattern, msg }`) make sure the learner used the technique being taught. Each step's sheet is independent.
 
 **SQL steps** (`data/skills/sql.js`): `{ id, title, body, tables, starter, solution, ordered, hints, takeaway }`. Queries run on a fresh copy of the practice database (`data/skills/sql-db.js`). The learner's result must match the reference query's: same column count, same rows (multiset unless `ordered`), numbers compared to 4 decimals, column names ignored. sql.js's SQLite has no `ln`/`exp`/`power`, so lessons avoid math functions.
+
+**Python steps** (`data/skills/python.js`): `{ id, title, body, files, starter, solution, check: { vars, stdout? }, hints, takeaway }`. The learner's code and the solution each run in a fresh namespace with the CSVs from `py-data.js` in the working directory; every variable in `check.vars` must match (DataFrames/Series via pandas' testing helpers with rtol 1e-6, ignoring column order and axis names; numbers with `math.isclose`). Pyodide is 32-bit, so integer arrays passed as counts or indexes should use `np.intp`.
