@@ -105,8 +105,8 @@ export function heroCurves() {
     const e = known[known.length - 1];
     g += `<circle class="fade" style="animation-delay:${1.2 + idx * .18}s" cx="${e[0]}" cy="${e[1]}" r="4" fill="${color}"/>`;
   });
-  g += `<g class="fade" style="animation-delay:2.6s"><rect x="520" y="40" width="170" height="64" rx="12" fill="rgba(10,23,48,.75)" stroke="rgba(103,232,249,.35)"/>
+  g += `<g class="fade hero-card" style="animation-delay:2.6s"><rect x="520" y="40" width="170" height="64" rx="12" fill="rgba(10,23,48,.75)" stroke="rgba(103,232,249,.35)"/>
     <text x="536" y="64" style="fill:#9FB3D1;font-size:11px;font-family:var(--font-ui);letter-spacing:.08em">PROJECTED ULTIMATE</text>
     <text x="536" y="91" style="fill:#EAF2FF;font-size:22px;font-weight:700;font-family:var(--font-display)">$21.7M</text></g>`;
-  return `<svg class="chart hero-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+  return `<svg class="chart hero-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${g}</svg>`;  // anchored top-right so the "projected ultimate" card is never cropped
 }

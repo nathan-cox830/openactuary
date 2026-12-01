@@ -110,3 +110,5 @@
 .dash-topic { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; padding: 6px; border-radius: 12px; }
 .dash-topic:hover { background: var(--surface-2); }
 .dash-topic b { display: block; font-size: 14px; }
+/* The "projected ultimate" card would sit on top of the headline on phones. */
+@media (max-width: 640px) { .hero-art .hero-card { display: none; } }
