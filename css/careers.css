@@ -315,3 +315,16 @@
   .iv-bq > summary { flex-wrap: wrap; }
   .iv-status { max-width: none; justify-content: flex-start; }
 }
+
+/* ---------- answer capture (js/ui/answer-capture.js) ---------- */
+.cap { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cap-btns { gap: 6px; }
+.cap .btn.rec-on { background: var(--bad-soft); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.cap-status { margin: 0; min-height: 1em; }
+.cap-interim { padding: 6px 10px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-style: italic; }
+.cap-preview { width: min(320px, 100%); border-radius: 10px; background: #000; transform: scaleX(-1); }
+.cap-privacy { margin: 0; }
+.cap-play { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.cap-play video { width: min(420px, 100%); border-radius: 10px; background: #000; }
+.cap-play audio { width: min(420px, 100%); }
+.iv-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 10px 0 4px; }

@@ -36,6 +36,7 @@ js/ui/motion.js            countUp(root) for [data-count], reveal(root) for [dat
 js/ui/glossary.js          GLOSSARY, terms(), applyGlossary(root) underlines known terms in .prose/.callout
 js/ui/katex.js             renderMath(root): renders <span class="tex">…</span> and <div class="texd">…</div>
 js/ui/modal.js             showModal(html, onAction), closeModal()
+js/ui/answer-capture.js    interview answers: speech-to-text (Web Speech API), video/audio recording kept on the device, speakingStats()
 js/ui/formula.js           spreadsheet formula engine (Excel subset): Workbook, shiftFormula, formatValue, FUNCTIONS
 js/ui/sheet.js             spreadsheet grid UI: mountSheet(host, opts), buildWorkbook(rows, overrides), rowsOf()
 css/sheet.css              spreadsheet grid + case workbook drawer
@@ -99,7 +100,7 @@ Attach event listeners to `el` (not `document`) so they disappear with the view.
 | `quiz` | `{ history: [{ at: ms, score, total, secs, byTopic: { <subtopic>: [right, total] }, scope: <topicId or 'all'> }], missed: { <qid>: true }, best: percent 0–100 }` |
 | `practice` | `{ attempts, correct, streak, bestStreak, byTemplate: { <templateId>: [right, total] } }` |
 | `flash` | `{ known: { <term>: true } }` |
-| `interview` | `{ sessions, practiced: { <qid>: count }, flagged: { <qid>: true }, notes: { <qid>: string } }` |
+| `interview` | `{ sessions, practiced: { <qid>: count }, flagged: { <qid>: true }, notes: { <qid>: string } }`  Video/audio recordings are kept in IndexedDB (`openactuary-media`, one per question) by js/ui/answer-capture.js, never in localStorage or exports. |
 | `skills` | `{ done: { <stepId>: true }, helped: { <stepId>: true }, sheets: { <stepId>: overrides }, sql: { <stepId>: text }, hint: { <stepId>: n } }` |
 | `case:<id>` | managed by the case engine (`wb` holds workbook edits, `wbOpen`/`wbH` the drawer state) |
 | `last` | `{ route, label, at }`, set with `setLast()` so Home can offer "Continue where you left off". `route` may be `learn/bayes` or `#/learn/bayes`; Home handles both. |
@@ -125,7 +126,7 @@ Quiz subtopic keys (use these exact ids):
 Test generator templates without a browser: `/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc -m test.mjs` runs ES modules on macOS (use `print()`).
 
 ## Adding a case
-Create `js/cases/defs/<id>.js` exporting `{ id, title, sub, line, level, levelLabel, minutes, icon, audience, tagline, concepts, exam, inspiration, source, brief(), briefStats?(), primers, exhibits(st), tasks, stages, hints, pickShow, pickHint, model(), debrief(st), modelSummary, judgeBank, context(st), csv?() }` and add it to `js/cases/registry.js`. Optional `workbook: { inputs, formats, cols, checks, links }` turns `csv()` into the in-app case workbook (see below). Task types: `num` (answer, tol or rtol, explain), `multi` (fields, answer(i), tol), `mcq` (options, correct, explain), `bench` (bench name, check(st)), `pick` (the final locked answer). Benches go in `js/cases/benches/` and are registered in `benches/index.js`. Bench names are global, so prefix them by case (`lt*` life, `hl*` health, `pn*` pension). A bench placed outside a task (e.g. in a debrief, wrapped in `data-bench="name"` with a `data-bench-out`) also refreshes live.
+Create `js/cases/defs/<id>.js` exporting `{ id, title, sub, line, level ('beginner' | 'intermediate' | 'advanced'), levelLabel, exams (e.g. ['Exam P', 'CAS Exam 5']: what the case builds on), minutes, icon, audience, tagline, concepts, exam, inspiration, source, brief(), briefStats?(), primers, exhibits(st), tasks, stages, hints, pickShow, pickHint, model(), debrief(st), modelSummary, judgeBank, context(st), csv?() }` and add it to `js/cases/registry.js`. Optional `workbook: { inputs, formats, cols, checks, links }` turns `csv()` into the in-app case workbook (see below). Task types: `num` (answer, tol or rtol, explain), `multi` (fields, answer(i), tol), `mcq` (options, correct, explain), `bench` (bench name, check(st)), `pick` (the final locked answer). Benches go in `js/cases/benches/` and are registered in `benches/index.js`. Bench names are global, so prefix them by case (`lt*` life, `hl*` health, `pn*` pension). A bench placed outside a task (e.g. in a debrief, wrapped in `data-bench="name"` with a `data-bench-out`) also refreshes live.
 
 Cases by line: P&C `risky-driver`, `stale-triangle`, `should-we-file`; life `mortality-table`; health `trend-watch`; retirement `promises-to-keep`. Remaining "coming soon": Hurricane Season and Messy Claims (P&C).
 

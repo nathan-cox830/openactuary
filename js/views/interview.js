@@ -5,6 +5,7 @@ import { esc, icon, debounce, toast } from '../util.js';
 import { load, update, setLast } from '../progress.js';
 import { confetti, countUp } from '../ui/motion.js';
 import { CATEGORIES, QUESTIONS, STAR } from '../../data/careers/interview-questions.js';
+import { mountCapture, speakingStats, getRecording, deleteRecording, playbackHtml } from '../ui/answer-capture.js';
 
 export const title = 'Interview coach';
 
@@ -24,6 +25,10 @@ let mode = 'mock';        // 'mock' | 'browse'
 let flaggedOnly = false;  // browse filter
 let cfg = { cats: new Set(CATEGORIES.map(c => c.id)), count: 5, think: 30, answer: 120 };
 let st = null;            // current mock session (see startSession)
+let cap = null;           // answer capture (speech-to-text / recording) for the current question
+let mediaUrls = [];       // object URLs to revoke
+const freeMedia = () => { mediaUrls.forEach(u => URL.revokeObjectURL(u)); mediaUrls = []; };
+const mediaUrl = blob => { const u = URL.createObjectURL(blob); mediaUrls.push(u); return u; };
 
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const prog = () => load('interview', DEF);
@@ -40,7 +45,7 @@ export function render(el) {
       <a class="back-link" href="#/careers">${icon('back')} Careers</a>
       <div class="eyebrow" style="margin-top:14px">Interview coach</div>
       <h1>Practice actuarial interviews</h1>
-      <p class="lede">Timed mock interviews with ${QUESTIONS.length} questions. Answer out loud or type notes, then compare with a model outline and score yourself. Nothing leaves your browser.</p>
+      <p class="lede">Timed mock interviews with ${QUESTIONS.length} questions. Type, speak (live speech-to-text) or record yourself on video, then compare with a model outline and score yourself. Recordings stay on your device.</p>
     </header>
     <div class="row between iv-top">
       <div class="seg" role="group" aria-label="Mode">
@@ -61,6 +66,7 @@ export function render(el) {
 
 export function destroy() {
   stopTicker();
+  if (cap) { cap.destroy(); cap = null; } freeMedia();
   if (canSpeak()) { try { speechSynthesis.cancel(); } catch (e) { } }
   root = null; st = null;
 }
@@ -110,6 +116,7 @@ function setFlag(qid, on) {
 }
 
 function renderMain() {
+  if (cap) { cap.destroy(); cap = null; } freeMedia();
   root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   if (mode === 'browse') return renderBrowse();
   if (!st) return renderSetup();
@@ -161,7 +168,7 @@ function renderSetup() {
       <h3>How it works</h3>
       <ol class="iv-steps">
         <li><b>Think.</b> A short countdown to gather your thoughts, like a real interviewer’s pause.</li>
-        <li><b>Answer.</b> Speak out loud (best practice) or type notes. The ring shows time left.</li>
+        <li><b>Answer.</b> Type notes, press <b>Speak your answer</b> to have your words transcribed, or <b>Record video</b> to watch yourself back. The ring shows time left.</li>
         <li><b>Review.</b> Compare with a model outline and tick the self-review checklist.</li>
         <li><b>Repeat.</b> Flag weak answers to practice again later.</li>
       </ol>
@@ -232,12 +239,15 @@ function flushNote() {
   if (ta) saveNote(ta.dataset.note, ta.value);
 }
 
-function toReview() {
+async function toReview() {
   stopTicker();
-  flushNote();
   const used = st.phase === 'answer' ? st.total - st.remaining : 0;
   st.answerUsed = Math.min(st.total, Math.max(0, used));
   st.phase = 'review';
+  st.media = null;
+  if (cap) { try { st.media = await cap.stop(); } catch (e) { } cap.destroy(); cap = null; }
+  flushNote();
+  if (!st) return;
   renderReview();
   announce(st.timeUp ? 'Time is up. Review your answer.' : 'Review your answer.');
 }
@@ -330,7 +340,8 @@ function renderStage() {
       <div class="row iv-qtools">${speakBtn(q.q)}<button type="button" class="btn quiet sm" data-act="end">End session</button></div>
       ${q.cat === 'behavioral' ? `<div class="iv-star mini" aria-label="STAR reminder">${STAR.map(s => `<div><span>${s.k}</span><b>${s.t}</b></div>`).join('')}</div>` : ''}
       <label class="iv-notes-l" for="iv-notes">Notes <span class="muted tiny">optional · saved on this device</span></label>
-      <textarea id="iv-notes" data-note="${q.id}" placeholder="Jot your key points, or just answer out loud.">${esc(note)}</textarea>
+      <textarea id="iv-notes" data-note="${q.id}" placeholder="Type your key points, or press Speak your answer and talk.">${esc(note)}</textarea>
+      <div id="iv-cap"></div>
     </div>
     <div class="iv-timer-col">
       <div class="iv-ring" role="timer" aria-live="off">
@@ -346,10 +357,22 @@ function renderStage() {
     </div>
   </div>`;
   paintTimer();
+  if (cap) cap.destroy();
+  cap = mountCapture(root.querySelector('#iv-cap'), { qid: q.id, textarea: root.querySelector('#iv-notes') });
   toTop();
 }
 
 /* ================= review ================= */
+/** Words per minute, filler words and length, from the notes / transcript and the answer time. */
+function statsHtml(note, secs) {
+  const s = speakingStats(note, secs); if (!s.words) return '';
+  const pace = s.wpm == null ? '' : s.wpm < 110 ? 'a little slow; aim for 120–160' : s.wpm > 170 ? 'fast; slow down so the interviewer can follow' : 'a comfortable pace';
+  return `<div class="iv-stats">
+    <div class="pw-stat"><span>Words</span><b>${s.words}</b></div>
+    ${s.wpm != null ? `<div class="pw-stat"><span>Words per minute</span><b>${s.wpm}</b></div>` : ''}
+    <div class="pw-stat"><span>Filler words</span><b>${s.fillers}</b></div>
+  </div><p class="tiny muted">${s.wpm != null ? `If you spoke this, ${s.wpm} words per minute is ${pace}. ` : ''}${s.fillers ? `Most used: ${s.topFillers.map(([f, n]) => `"${esc(f)}" ×${n}`).join(', ')}. A short pause sounds better than a filler.` : 'No filler words detected.'}</p>`;
+}
 
 function renderReview() {
   const q = byId[st.qs[st.i]];
@@ -361,7 +384,8 @@ function renderReview() {
       ${qHead(q)}
       ${st.timeUp ? `<div class="fb info"><div>Time’s up. In a real interview, wrap up with a one-sentence conclusion when you see you are running long.</div></div>` : ''}
       <p class="small muted">Your answer time: <b class="mono">${mmss(st.answerUsed)}</b> of ${mmss(st.answerTotal)}${st.thinkUsed ? ` · think time used: ${mmss(st.thinkUsed)}` : ''}</p>
-      ${note ? `<details class="disclose"><summary>Your notes</summary><div><p class="iv-note-txt">${esc(note)}</p></div></details>` : ''}
+      ${st.media ? playbackHtml({ kind: st.media.kind, at: Date.now() }, mediaUrl(st.media.blob)) : ''}
+      ${note ? `<details class="disclose" ${st.media ? '' : 'open'}><summary>Your answer (notes or transcript)</summary><div><p class="iv-note-txt">${esc(note)}</p>${statsHtml(note, st.answerUsed)}</div></details>` : ''}
     </div>
     <div class="grid-2">
       <div class="card iv-outline">
@@ -493,6 +517,7 @@ function renderBrowse() {
             </div>
             <label class="iv-notes-l" for="iv-n-${q.id}">Your notes <span class="muted tiny">saved on this device</span></label>
             <textarea id="iv-n-${q.id}" class="iv-bnotes" data-note="${q.id}" placeholder="Key points, a story to use, a number to remember…">${esc((p.notes || {})[q.id] || '')}</textarea>
+            <div data-rec="${q.id}"></div>
             <div class="row">
               <button type="button" class="btn primary sm" data-act="practice-one" data-q="${q.id}">${icon('play')} Practice this one</button>
               <button type="button" class="btn ghost sm iv-flag" data-act="bflag" data-q="${q.id}" aria-pressed="${!!(p.flagged || {})[q.id]}">${icon('flag')} <span>${(p.flagged || {})[q.id] ? 'Unflag' : 'Flag to practice'}</span></button>
@@ -503,6 +528,15 @@ function renderBrowse() {
       </section>`;
     }).join('') || `<div class="lockbox"><h3>No flagged questions</h3><p>Flag questions during a mock interview or here to build a practice list.</p></div>`}
   </div>`;
+  fillRecordings();
+}
+/** Show each question's saved recording (if any) in browse mode. */
+async function fillRecordings() {
+  for (const box of main().querySelectorAll('[data-rec]')) {
+    const r = await getRecording(box.dataset.rec);
+    if (!root || !r || !box.isConnected) continue;
+    box.innerHTML = playbackHtml(r, mediaUrl(r.blob)) + `<button type="button" class="btn quiet sm" data-act="delrec" data-q="${box.dataset.rec}">${icon('x')} Delete recording</button>`;
+  }
 }
 
 /* ================= events ================= */
@@ -517,6 +551,8 @@ function onInput(e) {
 }
 
 function onClick(e) {
+  const del = e.target.closest('[data-act="delrec"]');
+  if (del) { deleteRecording(del.dataset.q).then(() => { const b = main().querySelector(`[data-rec="${del.dataset.q}"]`); if (b) b.innerHTML = ''; toast('Recording deleted.'); }); return; }
   const speakB = e.target.closest('[data-speak]');
   if (speakB) { speak(speakB.dataset.speak); return; }
 

@@ -9,7 +9,8 @@ import trendWatch from './defs/trend-watch.js';
 export const CASES = [riskyDriver, staleTriangle, shouldWeFile, mortalityTable, trendWatch, promisesToKeep];
 export const byId = id => CASES.find(c => c.id === id);
 
-export const LEVELS = { 'exam-p': 'Exam P level', advanced: 'Advanced' };
+/** Difficulty levels. Which exams a case draws on is a separate field on each case: `exams`. */
+export const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 
 /** Planned cases, shown as "coming soon" so the library's shape is visible. */
 export const COMING_SOON = [

@@ -14,6 +14,7 @@ export function caseCard(def) {
   return `<a class="case-card card lift" href="#/cases/${def.id}/${tab}" data-reveal>
     <div class="cc-top"><span class="cc-ic">${icon(def.icon || 'layers')}</span>${ring(p.d / p.n, { size: 48, label: p.locked ? '✓' : `${Math.round(100 * p.d / p.n)}%`, done: p.locked, stroke: 8 })}</div>
     <div class="cc-meta"><span class="chip accent">${esc(LINES[def.line])}</span><span class="chip outline">${esc(def.levelLabel)}</span></div>
+    ${def.exams?.length ? `<div class="cc-exams tiny muted">Builds on: ${def.exams.map(esc).join(' · ')}</div>` : ''}
     <h3>${esc(def.title)}</h3>
     <p class="cc-tag">${esc(def.tagline)}</p>
     <div class="chips cc-concepts">${def.concepts.slice(0, 4).map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
@@ -23,10 +24,11 @@ export function caseCard(def) {
 
 export function render(el) {
   const f = store.load('ui:cases', { line: 'all', level: 'all' });
+  if (f.level !== 'all' && !(f.level in LEVELS)) f.level = 'all';   // e.g. a saved filter from the old 'exam-p' level
   const lines = ['all', 'pc', 'life', 'health', 'retirement'];
   const draw = () => {
     const list = CASES.filter(c => (f.line === 'all' || c.line === f.line) && (f.level === 'all' || c.level === f.level));
-    const soon = COMING_SOON.filter(c => (f.line === 'all' || c.line === f.line) && f.level !== 'exam-p');
+    const soon = COMING_SOON.filter(c => (f.line === 'all' || c.line === f.line) && f.level === 'all');
     el.innerHTML = `<div class="container">
       <header class="page-head"><div class="eyebrow">Case studies</div><h1>Work like an actuary</h1>
         <p class="lede">Each case is a real business problem you solve inside the app: read the brief, learn the concepts, dig into the data, make the call, defend it to judges, then see what actually happened.</p></header>

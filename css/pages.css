@@ -112,3 +112,4 @@
 .dash-topic b { display: block; font-size: 14px; }
 /* The "projected ultimate" card would sit on top of the headline on phones. */
 @media (max-width: 640px) { .hero-art .hero-card { display: none; } }
+.cc-exams { margin-top: -2px; }

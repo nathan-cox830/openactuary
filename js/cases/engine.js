@@ -72,7 +72,7 @@ export function mount(el, def, tab) {
       <a class="back-link" href="#/cases">${icon('back')} All cases</a>
       <div class="case-hero-grid">
         <div>
-          <div class="chips" style="margin-bottom:12px"><span class="chip on-dark">${esc(LINES[def.line] || def.line)}</span><span class="chip on-dark">${esc(def.levelLabel)}</span><span class="chip on-dark">${icon('clock')} ~${def.minutes} min</span></div>
+          <div class="chips" style="margin-bottom:12px"><span class="chip on-dark">${esc(LINES[def.line] || def.line)}</span><span class="chip on-dark">${esc(def.levelLabel)}</span><span class="chip on-dark">${icon('clock')} ~${def.minutes} min</span>${(def.exams || []).length ? `<span class="chip on-dark" title="Exams this case draws on">Builds on ${def.exams.map(esc).join(', ')}</span>` : ''}</div>
           <h1>${esc(def.title)}</h1>
           <p class="case-tagline">${esc(def.tagline || def.sub)}</p>
         </div>
