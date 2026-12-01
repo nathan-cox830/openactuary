@@ -12,6 +12,7 @@ import { mountSheet, buildWorkbook } from '../ui/sheet.js';
 import { expandRange, parseAddr, shiftFormula, formatValue, isErr } from '../ui/formula.js';
 import { loadTrack } from '../../data/skills/tracks.js';
 import { go } from '../router.js';
+import { showModal, closeModal } from '../ui/modal.js';
 
 export let title = 'Skills lesson';
 
@@ -93,7 +94,7 @@ function drawMain() {
       <button type="button" class="btn primary" data-act="check">${icon('check')} Check my work</button>
       <button type="button" class="btn ghost" data-act="hint">${icon('spark')} Hint</button>
       <button type="button" class="btn quiet" data-act="solution">Show solution</button>
-      <button type="button" class="btn quiet" data-act="reset">${icon('refresh')} Reset</button>
+      <button type="button" class="btn quiet" data-act="reset">${icon('refresh')} Start this step over</button>
     </div>
     <div data-fb aria-live="polite"></div>
     <div data-hints></div>
@@ -326,10 +327,17 @@ function onClick(e) {
     return;
   }
   if (act === 'reset') {
-    if (T.id === 'excel') { sheet.reset(); }
-    else { const ed = root.querySelector('[data-editor]'); ed.value = S.starter || ''; saveSql(null); root.querySelector('[data-results]').innerHTML = `<span class="small muted">Run your ${T.id === 'python' ? 'code' : 'query'} to see the results here.</span>`; }
-    root.querySelector('[data-fb]').innerHTML = ''; toast('Step reset.');
+    const what = T.id === 'excel' ? 'spreadsheet edits' : T.id === 'sql' ? 'query' : 'code';
+    showModal(`<h2>Start this step over?</h2><p>This clears your ${what} for this step, the hints you opened, and its "done" mark, so you can work it again from the start. Other steps are kept.</p>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-modal="cancel">Cancel</button><button class="btn danger" data-modal="ok">Start over</button></div>`,
+    a => {
+      if (a !== 'ok') return;
+      updateStore('skills', s => { ['done', 'helped', 'sheets', 'sql', 'hint'].forEach(k => { if (s[k]) delete s[k][S.id]; }); }, FALLBACK);
+      if (sheet) { sheet.destroy(); sheet = null; }
+      closeModal(); drawSide(); drawMain(); toast('Step cleared. Start fresh.');
+    });
   }
+
 }
 function saveSql(text) { updateStore('skills', s => { s.sql = s.sql || {}; if (text == null) delete s.sql[S.id]; else s.sql[S.id] = text; }, FALLBACK); }
 function onInput(e) { if (e.target.matches('[data-editor]')) saveSql(e.target.value); }

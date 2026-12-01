@@ -110,6 +110,7 @@ Attach event listeners to `el` (not `document`) so they disappear with the view.
 | `interview` | `{ sessions, practiced: { <qid>: count }, flagged: { <qid>: true }, notes: { <qid>: string } }`  Video/audio recordings are kept in IndexedDB (`openactuary-media`, one per question) by js/ui/answer-capture.js, never in localStorage or exports. |
 | `skills` | `{ done: { <stepId>: true }, helped: { <stepId>: true }, sheets: { <stepId>: overrides }, sql: { <stepId>: text }, hint: { <stepId>: n } }` |
 | `case:<id>` | managed by the case engine (`wb` holds workbook edits, `wbOpen`/`wbH` the drawer state) |
+| — | **Resetting:** My progress has a Reset button per area (each exam's lessons, quizzes, generator, flashcards, interview coach incl. recordings, each Skills track, each case) plus Reset everything (also clears recordings). The Skills "Start this step over" button clears that step's work, hints and done mark. Keep these in sync if you add a namespace. |
 | `last` | `{ route, label, at }`, set with `setLast()` so Home can offer "Continue where you left off". `route` may be `learn/bayes` or `#/learn/bayes`; Home handles both. |
 
 ## Exams and topics

@@ -29,6 +29,10 @@ async function tx(mode, fn) { const d = await db(); return new Promise((res, rej
 export async function saveRecording(qid, blob, kind) { try { await tx('readwrite', s => s.put({ blob, kind, at: Date.now() }, qid)); return true; } catch (e) { return false; } }
 export async function getRecording(qid) { try { const d = await db(); return await new Promise(res => { const r = d.transaction('rec').objectStore('rec').get(qid); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch (e) { return null; } }
 export async function deleteRecording(qid) { try { await tx('readwrite', s => s.delete(qid)); } catch (e) { } }
+/** Delete every saved interview recording on this device. Resolves to how many were removed. */
+export async function clearRecordings() {
+  try { const d = await db(); const n = await new Promise(res => { const r = d.transaction('rec').objectStore('rec').count(); r.onsuccess = () => res(r.result); r.onerror = () => res(0); }); await tx('readwrite', s => s.clear()); return n; } catch (e) { return 0; }
+}
 
 /* ---------- speaking stats ---------- */
 const FILLERS = ['um', 'uh', 'erm', 'like', 'you know', 'basically', 'actually', 'kind of', 'sort of', 'i mean', 'literally', 'so yeah'];

@@ -113,3 +113,15 @@
 /* The "projected ultimate" card would sit on top of the headline on phones. */
 @media (max-width: 640px) { .hero-art .hero-card { display: none; } }
 .cc-exams { margin-top: -2px; }
+/* per-area reset buttons on My progress */
+.dash-sub { margin-top: 12px; }
+.dash-sub .eyebrow { margin: 0; }
+.dash-acts { gap: 4px; }
+.dash-reset { color: var(--muted); }
+.dash-reset:hover { color: var(--bad); }
+.dash-reset .ic { width: 14px; height: 14px; }
+.flash-row .dash-reset { justify-self: start; }
+.dash-topic-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.dash-case-wrap { position: relative; }
+.dash-case-wrap > .dash-reset { position: absolute; top: 8px; right: 8px; }
+.dash-case-wrap > .dash-case { height: 100%; padding-right: 88px; }
