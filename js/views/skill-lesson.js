@@ -18,6 +18,7 @@ export let title = 'Skills lesson';
 const FALLBACK = { done: {}, helped: {}, sheets: {}, sql: {}, hint: {} };
 let root = null, T = null, L = null, S = null, si = 0, sheet = null;
 let runner = null, sqlDb = null, refCache = {};
+let pyRunner = null, pyData = null;   // Python track (Pyodide), shared across steps until the view is left
 const getSt = () => { const s = load('skills', FALLBACK); for (const k of Object.keys(FALLBACK)) s[k] = s[k] || {}; return s; };
 const href = (lid, sid) => `#/skills/${T.id}/${lid}${sid ? '/' + sid : ''}`;
 
@@ -65,7 +66,7 @@ export async function update(params) {
   root.innerHTML = ''; window.scrollTo(0, 0);
   await render(root, params);
 }
-export function destroy() { if (sheet) sheet.destroy(); sheet = null; if (runner) runner.destroy(); runner = null; sqlDb = null; refCache = {}; root = null; }
+export function destroy() { if (sheet) sheet.destroy(); sheet = null; if (runner) runner.destroy(); runner = null; if (pyRunner) pyRunner.destroy(); pyRunner = null; pyData = null; sqlDb = null; refCache = {}; root = null; }
 
 /* ---------- layout ---------- */
 function drawSide() {
@@ -104,7 +105,7 @@ function drawMain() {
     </nav>`;
   drawHints();
   applyGlossary(main);
-  if (T.id === 'excel') mountExcel(); else mountSql();
+  if (T.id === 'excel') mountExcel(); else if (T.id === 'python') mountPython(); else mountSql();
 }
 const takeawayHtml = () => `<div class="callout sk-take"><b>${icon('star')} Takeaway</b><div class="prose">${S.takeaway}</div></div>`;
 function drawHints() {
@@ -241,23 +242,92 @@ async function checkSql() {
   if (c.ok) markDone(!!getSt().helped[S.id]);
 }
 
+/* =====================================================================
+   Python (Pyodide)
+   ===================================================================== */
+async function getPy() {
+  if (pyRunner) return pyRunner;
+  const [{ PyRunner }, data] = await Promise.all([import('../ui/python.js'), import('../../data/skills/py-data.js')]);
+  pyData = data;
+  pyRunner = new PyRunner(data.FILES, { onProgress: m => setStatus(m) });
+  return pyRunner;
+}
+function mountPython() {
+  const host = root.querySelector('[data-work]');
+  const st = getSt(); const text = st.sql[S.id] ?? S.starter ?? '';
+  host.innerHTML = `
+    <div class="sk-sql">
+      <div class="sk-schema card" data-schema><span class="small muted">Loading…</span></div>
+      <div class="sk-ed card">
+        <div class="sk-ed-h"><b>${icon('pencil')} Your Python</b><span class="tiny muted">Ctrl/Cmd + Enter to run · Tab indents (Esc, then Tab to leave)</span></div>
+        <textarea class="sk-editor sk-py" data-editor spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Python code">${esc(text)}</textarea>
+        <div class="row"><button type="button" class="btn" data-act="run">${icon('play')} Run</button><span class="small muted" data-status></span></div>
+      </div>
+    </div>
+    <div class="sk-results card" data-results><span class="small muted">Run your code to see printed output and your variables here.</span></div>`;
+  if (!pyRunner) setStatus('Loading Python (about 12 MB the first time, then cached)…');
+  getPy().then(async r => {
+    if (!root || !pyData) return;
+    drawFiles();
+    try { await r.ready; setStatus('Python ready.'); } catch (e) { setStatus(''); showError(e.message); }
+  }).catch(e => showError('Could not load the Python lessons: ' + e.message));
+}
+function drawFiles() {
+  const box = root.querySelector('[data-schema]'); if (!box || !pyData) return;
+  const focus = new Set(S.files || []);
+  const files = [...pyData.FILE_INFO].sort((a, b) => (focus.has(b.name) - focus.has(a.name)));
+  box.innerHTML = `<div class="sk-ed-h"><b>${icon('table')} Data files</b><span class="tiny muted">read with pd.read_csv('name.csv')</span></div>` + files.map(f => `
+    <details class="sk-tbl" ${focus.has(f.name) ? 'open' : ''}><summary><code>${esc(f.name)}</code>${focus.has(f.name) ? ' <span class="pill cur">used here</span>' : ''}</summary>
+      <p class="tiny muted">${esc(f.desc || '')}</p>
+      <ul>${(f.cols || []).map(([c, ty, d]) => `<li><code>${esc(c)}</code> <span class="tiny muted">${esc(ty)}${d ? ' · ' + esc(d) : ''}</span></li>`).join('')}</ul>
+      <button type="button" class="btn sm quiet" data-pypreview="${esc(f.name)}">Preview 5 rows</button>
+    </details>`).join('');
+}
+function showPy(res, ms) {
+  const box = root.querySelector('[data-results]'); if (!box || !res) return;
+  const vars = res.vars || [];
+  box.innerHTML = `
+    ${res.error ? `<div class="fb no"><div><b>Error:</b> <code>${esc(res.error)}</code></div></div>` : ''}
+    ${res.stdout ? `<div class="sk-res-h"><b>Printed output</b>${ms != null ? `<span class="tiny muted">${ms} ms</span>` : ''}</div><pre class="sk-out">${esc(res.stdout.length > 8000 ? res.stdout.slice(0, 8000) + '\n…' : res.stdout)}</pre>` : ''}
+    ${vars.length ? `<div class="sk-res-h"><b>Your variables</b>${!res.stdout && ms != null ? `<span class="tiny muted">${ms} ms</span>` : ''}</div>${vars.map(v => `<div class="sk-var"><div><code>${esc(v.name)}</code> <span class="tiny muted">${esc(v.kind)}</span></div>${v.html ? `<div class="tblwrap sk-df">${v.html}</div>` : `<pre class="sk-out">${esc(v.text || '')}</pre>`}</div>`).join('')}` : ''}
+    ${!res.error && !res.stdout && !vars.length ? '<span class="small muted">The code ran. Use print() or assign variables to see results here.</span>' : ''}`;
+}
+async function runPython(code = editorText()) {
+  if (!code) { showError('Type some code first.'); return null; }
+  setStatus('Running…'); const t0 = performance.now();
+  try { const r = await (await getPy()).run(code, (S.check && S.check.vars) || []); setStatus(''); showPy(r, Math.round(performance.now() - t0)); return r; }
+  catch (e) { setStatus(''); showError(e.message); return null; }
+}
+async function checkPython() {
+  const code = editorText(); if (!code) { feedback(false, 'Write some code first.'); return; }
+  setStatus('Checking…');
+  try {
+    const c = S.check || {};
+    const r = await (await getPy()).check(code, S.solution, c.vars || [], { stdout: !!c.stdout });
+    setStatus(''); showPy(r);
+    feedback(r.ok, esc(r.msg + (r.error ? ' ' + r.error : '')));
+    if (r.ok) markDone(!!getSt().helped[S.id]);
+  } catch (e) { setStatus(''); feedback(false, esc(e.message)); }
+}
+
 /* ---------- events ---------- */
 function onClick(e) {
   const pv = e.target.closest('[data-preview]'); if (pv) { runSql(`SELECT * FROM ${pv.dataset.preview} LIMIT 5`); return; }
+  const pp = e.target.closest('[data-pypreview]'); if (pp) { runPython(`import pandas as pd\npreview = pd.read_csv(${JSON.stringify(pp.dataset.pypreview)}).head()`); return; }
   const b = e.target.closest('[data-act]'); if (!b || !root.contains(b)) return;
   const act = b.dataset.act;
-  if (act === 'check') return T.id === 'excel' ? checkExcel() : checkSql();
-  if (act === 'run') return runSql(editorText());
+  if (act === 'check') return T.id === 'excel' ? checkExcel() : T.id === 'python' ? checkPython() : checkSql();
+  if (act === 'run') return T.id === 'python' ? runPython() : runSql(editorText());
   if (act === 'hint') { updateStore('skills', s => { s.hint = s.hint || {}; s.hint[S.id] = Math.min((S.hints || []).length, (s.hint[S.id] || 0) + 1); }, FALLBACK); drawHints(); return; }
   if (act === 'solution') {
     updateStore('skills', s => { s.helped = s.helped || {}; s.helped[S.id] = true; }, FALLBACK);
     if (T.id === 'excel') { sheet.setCells(expandSolution(S.solution)); feedback(null, 'The solution is filled in. Click any cell to see its formula, then press <b>Check my work</b>. This step will show as "done with help".'); }
-    else { const ed = root.querySelector('[data-editor]'); ed.value = S.solution; saveSql(ed.value); feedback(null, 'The reference query is in the editor. Run it and read it line by line. This step will show as "done with help".'); }
+    else { const ed = root.querySelector('[data-editor]'); ed.value = S.solution; saveSql(ed.value); feedback(null, `The reference ${T.id === 'python' ? 'code' : 'query'} is in the editor. Run it and read it line by line. This step will show as "done with help".`); }
     return;
   }
   if (act === 'reset') {
     if (T.id === 'excel') { sheet.reset(); }
-    else { const ed = root.querySelector('[data-editor]'); ed.value = S.starter || ''; saveSql(null); root.querySelector('[data-results]').innerHTML = '<span class="small muted">Run a query to see its results here.</span>'; }
+    else { const ed = root.querySelector('[data-editor]'); ed.value = S.starter || ''; saveSql(null); root.querySelector('[data-results]').innerHTML = `<span class="small muted">Run your ${T.id === 'python' ? 'code' : 'query'} to see the results here.</span>`; }
     root.querySelector('[data-fb]').innerHTML = ''; toast('Step reset.');
   }
 }
@@ -265,5 +335,20 @@ function saveSql(text) { updateStore('skills', s => { s.sql = s.sql || {}; if (t
 function onInput(e) { if (e.target.matches('[data-editor]')) saveSql(e.target.value); }
 function onKey(e) {
   const ed = e.target.closest && e.target.closest('[data-editor]'); if (!ed) return;
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runSql(editorText()); return; }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); T.id === 'python' ? runPython() : runSql(editorText()); return; }
+  // Python needs indentation: Tab inserts four spaces and Enter keeps the current indent (+4 after a colon).
+  // Press Esc first to let Tab move focus out of the editor, so keyboard users are never trapped.
+  if (!ed.classList.contains('sk-py')) return;
+  if (e.key === 'Escape') { ed.dataset.esc = '1'; return; }
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey && ed.dataset.esc !== '1') { e.preventDefault(); insertAt(ed, '    '); return; }
+  if (e.key === 'Enter' && !e.shiftKey) {
+    const before = ed.value.slice(0, ed.selectionStart), line = before.slice(before.lastIndexOf('\n') + 1);
+    const ind = (line.match(/^ */) || [''])[0] + (/:\s*$/.test(line) ? '    ' : '');
+    e.preventDefault(); insertAt(ed, '\n' + ind); return;
+  }
+  delete ed.dataset.esc;
+}
+function insertAt(ed, text) {
+  const a = ed.selectionStart, b = ed.selectionEnd;
+  ed.value = ed.value.slice(0, a) + text + ed.value.slice(b); ed.selectionStart = ed.selectionEnd = a + text.length; saveSql(ed.value);
 }

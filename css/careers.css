@@ -328,3 +328,17 @@
 .cap-play video { width: min(420px, 100%); border-radius: 10px; background: #000; }
 .cap-play audio { width: min(420px, 100%); }
 .iv-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 10px 0 4px; }
+
+/* ---------- current openings ---------- */
+.jb-filters { gap: 10px; flex-wrap: wrap; align-items: center; }
+.jb-q { flex: 1; min-width: 200px; max-width: 340px; }
+.jb-meta { margin: 0 0 8px; }
+.jb-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jb-card { display: flex; align-items: center; gap: 14px; padding: 12px 16px; text-decoration: none; color: inherit; }
+.jb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.jb-main b { font-size: 15.5px; }
+.jb-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; min-width: 150px; }
+.jb-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.jb-card > .ic { color: var(--muted); flex: none; }
+.jb-src { margin-top: 10px; }
+@media (max-width: 640px) { .jb-card { flex-wrap: wrap; } .jb-side { align-items: flex-start; text-align: left; min-width: 0; } .jb-tags { justify-content: flex-start; } }

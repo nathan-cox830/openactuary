@@ -7,7 +7,7 @@ Run locally: `python3 -m http.server 8000` in the project folder, then open http
 Live: https://nathan-cox830.github.io/openactuary/ (GitHub Pages, `main` branch, root folder). Publish by committing and pushing to `main`. The site is served under `/openactuary/`, so always use relative paths (never a leading `/`).
 
 ## Hard rules
-- **Free forever:** never add a server, paid API, API key, account system, analytics or tracking. Only external requests allowed: Google Fonts, KaTeX from cdnjs, and sql.js 1.12.0 from cdnjs (loaded only on SQL lesson pages).
+- **Free forever:** never add a server (a scheduled GitHub Action that writes a static file, like the jobs feed, is fine), paid API, API key, account system, analytics or tracking. Only external requests allowed: Google Fonts, KaTeX from cdnjs, and sql.js 1.12.0 from cdnjs (loaded only on SQL lesson pages).
 - **No external JS libraries** beyond KaTeX and sql.js. Charts are hand-written SVG (`js/ui/charts.js`).
 - **Original content only.** Practice questions are written for this site and must not be copied from SOA/CAS materials or textbooks.
 - Every math answer must be checked: if a question has a numeric answer, compute it in code or verify it by hand.
@@ -59,6 +59,10 @@ data/exam-fm/<topic>/*.js  Exam FM · tvm/, annuities/, bonds/, immunization/ (s
 js/ui/fm-widgets.js        FM lesson widgets: timelineWidget, amortWidget, priceYieldWidget, immunizeWidget
 js/ui/prob-widgets.js      lesson widgets: distWidget, coverageWidget, jointWidget, cltWidget (+ gammaP)
 data/careers/*.js          job links, interview questions
+data/careers/job-sources.json  companies whose public job boards feed the openings list
+data/careers/jobs.json     current actuarial openings (generated; do not edit by hand)
+scripts/fetch_jobs.py      refreshes jobs.json from Greenhouse / Lever / Ashby / SmartRecruiters public APIs (stdlib only)
+.github/workflows/jobs.yml runs fetch_jobs.py daily and commits jobs.json when it changes
 ```
 
 ## Routes

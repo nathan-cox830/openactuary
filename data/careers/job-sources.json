@@ -1,0 +1,83 @@
+{
+  "_about": "Companies whose public job boards are read by scripts/fetch_jobs.py (no keys, no sign-up). Each board is an official public posting API: Greenhouse, Lever, Ashby or SmartRecruiters. Add a company by finding its board token on its careers page. 'region' is the default when a posting's location doesn't say.",
+  "keywords": "actuar|reserving analyst|pricing analyst|valuation analyst|risk adjustment analyst|experience study",
+  "sources": [
+    {
+      "company": "Oscar Health",
+      "line": "Health",
+      "ats": "greenhouse",
+      "token": "oscar",
+      "region": "us"
+    },
+    {
+      "company": "Clover Health",
+      "line": "Health",
+      "ats": "greenhouse",
+      "token": "cloverhealth",
+      "region": "us"
+    },
+    {
+      "company": "Ethos",
+      "line": "Life",
+      "ats": "greenhouse",
+      "token": "ethoslife",
+      "region": "us"
+    },
+    {
+      "company": "Coalition",
+      "line": "P&C (cyber)",
+      "ats": "greenhouse",
+      "token": "coalition",
+      "region": "us"
+    },
+    {
+      "company": "Pie Insurance",
+      "line": "P&C (workers comp)",
+      "ats": "greenhouse",
+      "token": "pieinsurance",
+      "region": "us"
+    },
+    {
+      "company": "Lemonade",
+      "line": "P&C",
+      "ats": "ashby",
+      "token": "lemonade",
+      "region": "us"
+    },
+    {
+      "company": "Akur8",
+      "line": "Pricing software",
+      "ats": "ashby",
+      "token": "akur8",
+      "region": "us"
+    },
+    {
+      "company": "hyperexponential",
+      "line": "Pricing software",
+      "ats": "ashby",
+      "token": "hyperexponential",
+      "region": "intl"
+    },
+    {
+      "company": "Alan",
+      "line": "Health",
+      "ats": "ashby",
+      "token": "alan",
+      "region": "intl"
+    },
+    {
+      "company": "Protective Life",
+      "line": "Life & annuities",
+      "ats": "lever",
+      "token": "protective",
+      "region": "us"
+    },
+    {
+      "company": "Northwestern Mutual",
+      "line": "Life",
+      "ats": "smartrecruiters",
+      "token": "northwesternmutual",
+      "region": "us"
+    }
+  ]
+}

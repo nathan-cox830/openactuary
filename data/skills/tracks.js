@@ -6,6 +6,8 @@ export const TRACKS = [
     load: () => import('./excel.js') },
   { id: 'sql', name: 'SQL', icon: 'table', tagline: 'Query a practice insurance database: filters, joins, CASE, dates, CTEs and window functions.',
     load: () => import('./sql.js') },
+  { id: 'python', name: 'Python', icon: 'pencil', tagline: 'pandas and numpy on the same practice data: groupby, dates, loss triangles and simulation, running in your browser.',
+    load: () => import('./python.js') },
 ];
 const cache = {};
 export async function loadTrack(id) {

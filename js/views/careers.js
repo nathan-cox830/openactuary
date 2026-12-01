@@ -48,7 +48,7 @@ export function render(el) {
           <h1>Turn exam prep into an actuarial career</h1>
           <p class="lede">Curated job searches, a clear map from your first exam to fellowship, and a timed interview coach. All free, nothing to sign up for.</p>
           <div class="row cr-hero-cta">
-            <button class="btn primary lg" type="button" data-jump="cr-find">${icon('search')} Find jobs</button>
+            <button class="btn primary lg" type="button" data-jump="cr-open">${icon('search')} Find jobs</button>
             <a class="btn ghost lg cr-ghost" href="#/careers/interview">${icon('mic')} Interview coach</a>
           </div>
           <div class="row cr-hero-jumps">
@@ -64,10 +64,24 @@ export function render(el) {
 
     <div class="container stack-lg cr-body">
 
+      <section id="cr-open" class="stack" aria-labelledby="cr-open-h">
+        <div class="cr-sec-head">
+          <div class="eyebrow">Open roles</div>
+          <h2 id="cr-open-h">Current actuarial openings</h2>
+          <p class="muted" style="margin:4px 0 0;max-width:72ch">Pulled once a day from the public job boards of insurers and insurance-tech companies that publish them. Many large insurers don't, so also use the searches below.</p>
+        </div>
+        <div class="row jb-filters">
+          <div class="seg" role="group" aria-label="Role type"><button type="button" data-jt="all" aria-pressed="true">All</button><button type="button" data-jt="early" aria-pressed="false">Internships &amp; entry-level</button></div>
+          <div class="seg" role="group" aria-label="Region"><button type="button" data-jr="us" aria-pressed="true">US</button><button type="button" data-jr="intl" aria-pressed="false">International</button><button type="button" data-jr="all" aria-pressed="false">All</button></div>
+          <input class="f jb-q" type="search" placeholder="Search title, company or city" aria-label="Search openings" data-jq>
+        </div>
+        <div data-openings class="jb-list"><p class="small muted">Loading openings…</p></div>
+      </section>
+
       <section id="cr-find" class="stack" aria-labelledby="cr-find-h">
         <div class="cr-sec-head">
           <div class="eyebrow">Find jobs</div>
-          <h2 id="cr-find-h">Pre-filtered searches, ready to open</h2>
+          <h2 id="cr-find-h">Search every job board</h2>
           <p class="muted">Pick an area and a location; every link below updates. Links open the real job site in a new tab. We do not collect or store any job data.</p>
         </div>
 
@@ -212,4 +226,39 @@ export function render(el) {
   reveal(el);
   countUp(el);
   animateRings(el);
+  loadOpenings(el);
+}
+
+/* ---------- current openings (data/careers/jobs.json, refreshed daily by a GitHub Action) ---------- */
+const ago = iso => { if (!iso) return ''; const d = (Date.now() - Date.parse(iso)) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 60 ? Math.floor(d) + ' days ago' : d < 365 ? Math.floor(d / 30) + ' months ago' : ''; };
+async function loadOpenings(el) {
+  const box = el.querySelector('[data-openings]'); if (!box) return;
+  let data;
+  try { const r = await fetch('data/careers/jobs.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); data = await r.json(); }
+  catch (e) { box.innerHTML = '<p class="small muted">The openings list could not load right now. The searches below always work.</p>'; return; }
+  const f = { type: 'all', region: 'us', q: '' };
+  const draw = () => {
+    if (!box.isConnected) return;
+    const q = f.q.toLowerCase();
+    const list = data.jobs.filter(j => (f.type === 'all' || j.tags.includes('internship') || j.tags.includes('entry'))
+      && (f.region === 'all' || j.tags.includes(f.region))
+      && (!q || (j.title + ' ' + j.company + ' ' + j.location + ' ' + j.line).toLowerCase().includes(q)));
+    const okN = data.sources.filter(s => s.ok).length;
+    box.innerHTML = `<p class="tiny muted jb-meta">${list.length} of ${data.jobs.length} openings · updated ${esc(ago(data.fetchedAt) || new Date(data.fetchedAt).toLocaleDateString())} from ${okN} companies' job boards</p>` + (list.length
+      ? `<ul class="jb-ul">${list.map(j => `<li><a class="card lift jb-card" href="${esc(j.url)}" target="_blank" rel="noopener">
+          <span class="jb-main"><b>${esc(j.title)}</b><span class="small muted">${esc(j.company)} · ${esc(j.line)}</span></span>
+          <span class="jb-side"><span class="small">${esc(j.location || 'Location not listed')}</span>
+            <span class="jb-tags">${j.tags.includes('internship') ? '<span class="pill ok">Internship</span>' : j.tags.includes('entry') ? '<span class="pill ok">Entry-level</span>' : ''}${j.tags.includes('remote') ? '<span class="pill">Remote</span>' : ''}${ago(j.posted) ? `<span class="tiny muted">${esc(ago(j.posted))}</span>` : ''}</span></span>
+          ${icon('external')}</a></li>`).join('')}</ul>`
+      : `<div class="lockbox"><p style="margin:0">No openings match. Try "All" or another region, or use the searches below.</p></div>`)
+      + `<details class="disclose jb-src"><summary>Which companies are included?</summary><p class="small">${data.sources.map(s => `${esc(s.company)} (${s.count})${s.ok ? '' : ' <span class="muted">: board unavailable today</span>'}`).join(' · ')}</p></details>`;
+  };
+  el.addEventListener('click', e => {
+    const t = e.target.closest('[data-jt],[data-jr]'); if (!t) return;
+    if (t.dataset.jt) { f.type = t.dataset.jt; el.querySelectorAll('[data-jt]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); }
+    if (t.dataset.jr) { f.region = t.dataset.jr; el.querySelectorAll('[data-jr]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); }
+    draw();
+  });
+  el.querySelector('[data-jq]').addEventListener('input', e => { f.q = e.target.value.slice(0, 60); draw(); });
+  draw();
 }

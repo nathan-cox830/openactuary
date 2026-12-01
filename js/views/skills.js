@@ -28,6 +28,7 @@ export async function render(el) {
           ${ring(steps.length ? d / steps.length : 0, { size: 72, label: `${d}/${steps.length}`, done: steps.length && d === steps.length })}
         </div>
         ${meta.id === 'sql' ? `<p class="tiny muted sk-note">${icon('download')} The SQL lessons download a free SQLite engine (about 1 MB) from cdnjs the first time you open one.</p>` : ''}
+        ${meta.id === 'python' ? `<p class="tiny muted sk-note">${icon('download')} The Python lessons download Python with pandas (about 12 MB, from jsDelivr) the first time you open one; after that your browser keeps a copy.</p>` : ''}
         <ol class="sk-lessons">${t.lessons.map((l, i) => {
           const ld = l.steps.filter(s => done[s.id]).length, n = l.steps.length;
           const next = l.steps.find(s => !done[s.id]) || l.steps[0];

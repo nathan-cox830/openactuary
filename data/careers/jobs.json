@@ -1,0 +1,344 @@
+{
+ "fetchedAt": "2026-12-01T04:18:43+00:00",
+ "sources": [
+  {
+   "company": "Oscar Health",
+   "ok": true,
+   "count": 6
+  },
+  {
+   "company": "Clover Health",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "company": "Ethos",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "company": "Coalition",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "company": "Pie Insurance",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "company": "Lemonade",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "company": "Akur8",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "company": "hyperexponential",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "company": "Alan",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "company": "Protective Life",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "company": "Northwestern Mutual",
+   "ok": true,
+   "count": 2
+  }
+ ],
+ "jobs": [
+  {
+   "title": "Actuarial Analyst Intern",
+   "company": "Coalition",
+   "line": "P&C (cyber)",
+   "location": "Any location, Canada",
+   "url": "https://www.coalitioninc.com/job-posting?gh_jid=4754625005",
+   "posted": "2026-11-25T21:06:44+00:00",
+   "tags": [
+    "internship",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuary, UK",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "UK (remote)",
+   "url": "https://jobs.ashbyhq.com/Lemonade/3a79320e-1eed-413a-b26e-99fa2c00dfdf",
+   "posted": "2026-11-19T12:43:28+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuary, Variable Annuity Valuation (Associate Actuary or Actuary)",
+   "company": "Protective Life",
+   "line": "Life & annuities",
+   "location": "Work From Home",
+   "url": "https://jobs.lever.co/protective/89415e85-126f-4499-80f0-5cf20ca077d1",
+   "posted": "2026-11-13T17:27:20+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Manager",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "Remote",
+   "url": "https://jobs.ashbyhq.com/Lemonade/f1648dfa-e1ef-4311-9737-e7aa23b54768",
+   "posted": "2026-11-03T15:54:29+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Data Scientist",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Tokyo (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/72740fde-1dd7-4ab8-afb0-f2bf1f91be4a",
+   "posted": "2026-11-02T10:08:29+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuarial Associate, UK",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "UK (remote)",
+   "url": "https://jobs.ashbyhq.com/Lemonade/db42744e-af50-441a-8128-ac8f0b3009ba",
+   "posted": "2026-10-29T14:21:59+00:00",
+   "tags": [
+    "entry",
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Portfolio analytics and forecasts actuary",
+   "company": "Alan",
+   "line": "Health",
+   "location": "Anywhere in France (remote)",
+   "url": "https://jobs.ashbyhq.com/alan/a5973d82-d4f2-48f8-8c96-70de49f14c9b",
+   "posted": "2026-10-27T13:27:12+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Pricing Actuary",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "New York City (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/fbfd10e0-9266-4854-84c8-6fff3a9f10db",
+   "posted": "2026-10-23T15:15:58+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Vice President, Chief Actuary - Asset Protection",
+   "company": "Protective Life",
+   "line": "Life & annuities",
+   "location": "Birmingham, AL",
+   "url": "https://jobs.lever.co/protective/5a2e8142-6ac1-4299-a2fb-d54d8463428a",
+   "posted": "2026-10-20T21:43:03+00:00",
+   "tags": [
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Manager, Actuarial",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "Remote",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8286949",
+   "posted": "2026-10-20T16:34:49+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Actuary 🇧🇪",
+   "company": "Alan",
+   "line": "Health",
+   "location": "Anywhere in Belgium",
+   "url": "https://jobs.ashbyhq.com/alan/b32a5cba-e4aa-4014-b550-68b988fae90c",
+   "posted": "2026-10-20T09:11:12+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuary",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "EU",
+   "url": "https://jobs.ashbyhq.com/Lemonade/d3b7bbe3-365c-4ac0-ab5f-dc919218f9e2",
+   "posted": "2026-10-19T13:08:34+00:00",
+   "tags": [
+    "intl"
+   ]
+  },
+  {
+   "title": "Senior Director, Actuarial - Risk Adjustment",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "Remote",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8281718",
+   "posted": "2026-10-16T20:19:15+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Manager, Actuarial - Risk Adjustment",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "Remote",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8282065",
+   "posted": "2026-10-16T20:10:15+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Sr. Analyst, Actuarial - Reserving",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "New York, New York, United States",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8281714",
+   "posted": "2026-10-16T18:24:13+00:00",
+   "tags": [
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Actuarial Analyst",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "New York, New York, United States",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8286945",
+   "posted": "2026-10-16T15:56:12+00:00",
+   "tags": [
+    "us"
+   ]
+  },
+  {
+   "title": "Manager, Actuarial",
+   "company": "Oscar Health",
+   "line": "Health",
+   "location": "Remote",
+   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8286943",
+   "posted": "2026-10-16T15:07:56+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Associate Actuary / Actuary - Property & Casualty",
+   "company": "Protective Life",
+   "line": "Life & annuities",
+   "location": "Work From Home",
+   "url": "https://jobs.lever.co/protective/f5fa4934-a5e9-4e52-a0a8-e866ccd9746d",
+   "posted": "2026-09-22T21:01:22+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Actuarial Solutions Engineer",
+   "company": "hyperexponential",
+   "line": "Pricing software",
+   "location": "New York (hybrid)",
+   "url": "https://jobs.ashbyhq.com/hyperexponential/d8f72d39-e39a-44a5-8263-1198d1a903c8",
+   "posted": "2026-09-15T12:18:36+00:00",
+   "tags": [
+    "us"
+   ]
+  },
+  {
+   "title": "Chief Actuary",
+   "company": "Clover Health",
+   "line": "Health",
+   "location": "Remote - USA",
+   "url": "https://job-boards.greenhouse.io/cloverhealth/jobs/8159109",
+   "posted": "2026-09-02T21:57:51+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Director, Actuary",
+   "company": "Pie Insurance",
+   "line": "P&C (workers comp)",
+   "location": "United States",
+   "url": "https://job-boards.greenhouse.io/pieinsurance/jobs/6112124004",
+   "posted": "2026-07-09T18:21:51+00:00",
+   "tags": [
+    "us"
+   ]
+  },
+  {
+   "title": "Product Performance Actuary",
+   "company": "Ethos",
+   "line": "Life",
+   "location": "Remote US",
+   "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8574159002",
+   "posted": "2026-06-02T20:24:05+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Summer Internship",
+   "company": "Northwestern Mutual",
+   "line": "Life",
+   "location": "Milwaukee, WI, United States",
+   "url": "https://jobs.smartrecruiters.com/northwesternmutual/743999658679004",
+   "posted": "2017-08-28T04:02:38+00:00",
+   "tags": [
+    "internship",
+    "us"
+   ]
+  },
+  {
+   "title": "Senior Actuarial Test Engineer",
+   "company": "Northwestern Mutual",
+   "line": "Life",
+   "location": "Milwaukee, WI, United States",
+   "url": "https://jobs.smartrecruiters.com/northwesternmutual/743999658678852",
+   "posted": "2017-08-28T04:01:44+00:00",
+   "tags": [
+    "us"
+   ]
+  }
+ ]
+}
