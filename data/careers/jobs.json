@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-01T04:18:43+00:00",
+ "fetchedAt": "2026-12-02T09:02:51+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -29,7 +29,7 @@
   {
    "company": "Lemonade",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "company": "Akur8",
@@ -187,17 +187,6 @@
    "posted": "2026-10-20T09:11:12+00:00",
    "tags": [
     "remote",
-    "intl"
-   ]
-  },
-  {
-   "title": "Actuary",
-   "company": "Lemonade",
-   "line": "P&C",
-   "location": "EU",
-   "url": "https://jobs.ashbyhq.com/Lemonade/d3b7bbe3-365c-4ac0-ab5f-dc919218f9e2",
-   "posted": "2026-10-19T13:08:34+00:00",
-   "tags": [
     "intl"
    ]
   },
