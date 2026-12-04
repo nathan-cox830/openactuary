@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-02T09:02:51+00:00",
+ "fetchedAt": "2026-12-04T19:44:07+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -34,7 +34,7 @@
   {
    "company": "Akur8",
    "ok": true,
-   "count": 2
+   "count": 5
   },
   {
    "company": "hyperexponential",
@@ -58,6 +58,42 @@
   }
  ],
  "jobs": [
+  {
+   "title": "Actuarial Data Scientist (Portuguese markets)",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Paris (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/b6cba18e-8180-4e6d-b924-4756085bd9de",
+   "posted": "2026-12-04T11:17:18+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuarial Data Scientist (Portuguese markets)",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Madrid (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/44d47ea3-7006-49c2-9b9a-dcaf9921595f",
+   "posted": "2026-12-04T11:07:17+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Data Scientist (Spanish markets)",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Madrid (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/a6de394f-c1d2-4e17-bfc4-4b7fa24466ab",
+   "posted": "2026-12-04T10:56:21+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
   {
    "title": "Actuarial Analyst Intern",
    "company": "Coalition",
