@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-04T19:44:07+00:00",
+ "fetchedAt": "2026-12-05T19:15:07+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -19,7 +19,7 @@
   {
    "company": "Coalition",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "company": "Pie Insurance",
@@ -92,18 +92,6 @@
    "tags": [
     "remote",
     "us"
-   ]
-  },
-  {
-   "title": "Actuarial Analyst Intern",
-   "company": "Coalition",
-   "line": "P&C (cyber)",
-   "location": "Any location, Canada",
-   "url": "https://www.coalitioninc.com/job-posting?gh_jid=4754625005",
-   "posted": "2026-11-25T21:06:44+00:00",
-   "tags": [
-    "internship",
-    "intl"
    ]
   },
   {
