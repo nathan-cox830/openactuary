@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-05T19:15:07+00:00",
+ "fetchedAt": "2026-12-06T19:16:42+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -48,8 +48,9 @@
   },
   {
    "company": "Protective Life",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "count": 3,
+   "error": "TimeoutError"
   },
   {
    "company": "Northwestern Mutual",
