@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-08T00:32:06+00:00",
+ "fetchedAt": "2026-12-08T22:25:08+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -9,7 +9,7 @@
   {
    "company": "Clover Health",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "company": "Ethos",
@@ -44,7 +44,7 @@
   {
    "company": "Alan",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "company": "Protective Life",
@@ -107,6 +107,18 @@
    ]
   },
   {
+   "title": "Lead, Actuarial AI & Enterprise Performance",
+   "company": "Clover Health",
+   "line": "Health",
+   "location": "Remote - USA",
+   "url": "https://job-boards.greenhouse.io/cloverhealth/jobs/8382877",
+   "posted": "2026-11-16T16:32:31+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
    "title": "Actuary, Variable Annuity Valuation (Associate Actuary or Actuary)",
    "company": "Protective Life",
    "line": "Life & annuities",
@@ -151,18 +163,6 @@
    "posted": "2026-10-29T14:21:59+00:00",
    "tags": [
     "entry",
-    "remote",
-    "intl"
-   ]
-  },
-  {
-   "title": "Portfolio analytics and forecasts actuary",
-   "company": "Alan",
-   "line": "Health",
-   "location": "Anywhere in France (remote)",
-   "url": "https://jobs.ashbyhq.com/alan/a5973d82-d4f2-48f8-8c96-70de49f14c9b",
-   "posted": "2026-10-27T13:27:12+00:00",
-   "tags": [
     "remote",
     "intl"
    ]
