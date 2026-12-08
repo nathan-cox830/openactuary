@@ -1,10 +1,10 @@
 {
- "fetchedAt": "2026-12-06T19:16:42+00:00",
+ "fetchedAt": "2026-12-08T00:32:06+00:00",
  "sources": [
   {
    "company": "Oscar Health",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "company": "Clover Health",
@@ -48,9 +48,8 @@
   },
   {
    "company": "Protective Life",
-   "ok": false,
-   "count": 3,
-   "error": "TimeoutError"
+   "ok": true,
+   "count": 3
   },
   {
    "company": "Northwestern Mutual",
@@ -258,18 +257,6 @@
    "url": "https://oscarhealth.com/careers/jobs?gh_jid=8286945",
    "posted": "2026-10-16T15:56:12+00:00",
    "tags": [
-    "us"
-   ]
-  },
-  {
-   "title": "Manager, Actuarial",
-   "company": "Oscar Health",
-   "line": "Health",
-   "location": "Remote",
-   "url": "https://oscarhealth.com/careers/jobs?gh_jid=8286943",
-   "posted": "2026-10-16T15:07:56+00:00",
-   "tags": [
-    "remote",
     "us"
    ]
   },
