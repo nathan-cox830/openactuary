@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-11T04:24:59+00:00",
+ "fetchedAt": "2026-12-15T08:40:42+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -14,7 +14,7 @@
   {
    "company": "Ethos",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "company": "Coalition",
@@ -34,7 +34,7 @@
   {
    "company": "Akur8",
    "ok": true,
-   "count": 5
+   "count": 7
   },
   {
    "company": "hyperexponential",
@@ -58,6 +58,42 @@
   }
  ],
  "jobs": [
+  {
+   "title": "Senior Director, Product Design and Pricing Actuary",
+   "company": "Ethos",
+   "line": "Life",
+   "location": "Remote US",
+   "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8976535002",
+   "posted": "2026-12-15T07:12:10+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Success Engineer",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Tokyo (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/d89862f0-2697-450d-8ae2-13e401c38168",
+   "posted": "2026-12-14T15:58:15+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
+  {
+   "title": "Actuarial Success Manager",
+   "company": "Akur8",
+   "line": "Pricing software",
+   "location": "Paris (remote)",
+   "url": "https://jobs.ashbyhq.com/akur8/2c9f447a-e8ef-4b08-a3d8-fa4c85c503da",
+   "posted": "2026-12-14T15:27:14+00:00",
+   "tags": [
+    "remote",
+    "intl"
+   ]
+  },
   {
    "title": "Actuarial Data Scientist (Portuguese markets)",
    "company": "Akur8",
