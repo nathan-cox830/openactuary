@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-15T08:40:42+00:00",
+ "fetchedAt": "2026-12-16T05:02:03+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -9,7 +9,7 @@
   {
    "company": "Clover Health",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "company": "Ethos",
@@ -29,7 +29,7 @@
   {
    "company": "Lemonade",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "company": "Akur8",
@@ -58,6 +58,17 @@
   }
  ],
  "jobs": [
+  {
+   "title": "Senior Actuarial Analyst",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "EU",
+   "url": "https://jobs.ashbyhq.com/Lemonade/5f7aa5d9-129a-47cc-8fe2-aa7223bc7148",
+   "posted": "2026-12-15T15:34:47+00:00",
+   "tags": [
+    "intl"
+   ]
+  },
   {
    "title": "Senior Director, Product Design and Pricing Actuary",
    "company": "Ethos",
@@ -304,18 +315,6 @@
    "url": "https://jobs.ashbyhq.com/hyperexponential/d8f72d39-e39a-44a5-8263-1198d1a903c8",
    "posted": "2026-09-15T12:18:36+00:00",
    "tags": [
-    "us"
-   ]
-  },
-  {
-   "title": "Chief Actuary",
-   "company": "Clover Health",
-   "line": "Health",
-   "location": "Remote - USA",
-   "url": "https://job-boards.greenhouse.io/cloverhealth/jobs/8159109",
-   "posted": "2026-09-02T21:57:51+00:00",
-   "tags": [
-    "remote",
     "us"
    ]
   },
