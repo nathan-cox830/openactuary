@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T05:02:03+00:00",
+ "fetchedAt": "2026-12-17T17:13:32+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -29,7 +29,7 @@
   {
    "company": "Lemonade",
    "ok": true,
-   "count": 4
+   "count": 6
   },
   {
    "company": "Akur8",
@@ -58,6 +58,31 @@
   }
  ],
  "jobs": [
+  {
+   "title": "Actuary, Car",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "Remote",
+   "url": "https://jobs.ashbyhq.com/Lemonade/c86bf388-0d08-4b8f-b8ec-dd324e125345",
+   "posted": "2026-12-17T01:52:31+00:00",
+   "tags": [
+    "remote",
+    "us"
+   ]
+  },
+  {
+   "title": "Actuarial Associate, Car",
+   "company": "Lemonade",
+   "line": "P&C",
+   "location": "Remote",
+   "url": "https://jobs.ashbyhq.com/Lemonade/52253821-0da3-4eab-9df2-a31060170219",
+   "posted": "2026-12-17T01:26:44+00:00",
+   "tags": [
+    "entry",
+    "remote",
+    "us"
+   ]
+  },
   {
    "title": "Senior Actuarial Analyst",
    "company": "Lemonade",
