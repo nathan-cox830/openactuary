@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-17T17:13:32+00:00",
+ "fetchedAt": "2026-12-18T16:47:17+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -44,7 +44,7 @@
   {
    "company": "Alan",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "company": "Protective Life",
@@ -58,6 +58,17 @@
   }
  ],
  "jobs": [
+  {
+   "title": "Senior Actuary - Armenian Market 🇦🇲",
+   "company": "Alan",
+   "line": "Health",
+   "location": "Yerevan",
+   "url": "https://jobs.ashbyhq.com/alan/228bc442-d61b-4562-bf4d-36b351a82f36",
+   "posted": "2026-12-18T12:09:53+00:00",
+   "tags": [
+    "intl"
+   ]
+  },
   {
    "title": "Actuary, Car",
    "company": "Lemonade",
