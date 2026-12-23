@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-21T20:15:33+00:00",
+ "fetchedAt": "2026-12-23T17:54:27+00:00",
  "sources": [
   {
    "company": "Oscar Health",
@@ -29,7 +29,7 @@
   {
    "company": "Lemonade",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "company": "Akur8",
@@ -196,18 +196,6 @@
    "location": "Remote - USA",
    "url": "https://job-boards.greenhouse.io/cloverhealth/jobs/8382877",
    "posted": "2026-11-16T16:32:31+00:00",
-   "tags": [
-    "remote",
-    "us"
-   ]
-  },
-  {
-   "title": "Actuarial Manager",
-   "company": "Lemonade",
-   "line": "P&C",
-   "location": "Remote",
-   "url": "https://jobs.ashbyhq.com/Lemonade/f1648dfa-e1ef-4311-9737-e7aa23b54768",
-   "posted": "2026-11-03T15:54:29+00:00",
    "tags": [
     "remote",
     "us"
